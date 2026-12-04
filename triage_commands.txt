@@ -1,0 +1,19 @@
+GreenField Co-op - Task 1 Triage
+Intern: M Saqib Akif | Date: 04 Dec 2026
+
+Command 1 - Failed SSH logins:
+Select-String "Failed password" auth.log
+Output: 10x Failed password for root from 203.0.113.45
+Finding: Brute-force attack
+
+Command 2 - Web errors:
+Select-String " 404 | 500 " access.log
+Output: /admin pe baar baar 404, /login.php?id=' OR '1'='1 pe 500
+Finding: Admin scanning + SQL Injection, same IP 203.0.113.45
+
+Command 3 - Windows failed logons:
+Select-String "4625" windows_events.log
+Output: 4x EventID=4625 Failed logon from 203.0.113.45
+Finding: Same attacker Windows pe bhi try kar raha hai
+
+Final Verdict: 203.0.113.45 ko BLOCK karo. Ye ek hi attacker hai.
